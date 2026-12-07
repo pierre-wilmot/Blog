@@ -1,0 +1,13 @@
+{
+  "name": "pierre-wilmot-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "drafts": "node build.mjs --drafts",
+    "serve": "node build.mjs --drafts && cd dist && python3 -m http.server 8090 --bind 0.0.0.0"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}
