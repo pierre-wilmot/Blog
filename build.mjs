@@ -82,7 +82,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 
-const posts = fs.readdirSync(path.join(ROOT, 'posts'))
+const POSTS = path.join(ROOT, 'posts');
+const posts = (fs.existsSync(POSTS) ? fs.readdirSync(POSTS) : [])
   .filter(s => fs.existsSync(path.join(ROOT, 'posts', s, 'index.md')))
   .map(parse)
   .filter(p => DRAFTS || !p.draft)
