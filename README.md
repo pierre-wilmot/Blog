@@ -63,5 +63,4 @@ npm run serve
 
 ## Before going live
 
-- Set `url` in `site.json` (still a placeholder; it's used in the RSS feed).
 - Create the GitHub repo, push `main` and the post branches, and set Settings > Pages > Source to "GitHub Actions".
