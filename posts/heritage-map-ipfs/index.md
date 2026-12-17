@@ -22,7 +22,7 @@ The long-term goal is to build a **crowdsourced, continuously updated photograph
 
 Photographs should be archived, linked to their corresponding heritage sites, and freely available for anyone to retrieve and use.
 
-There are already organisations working towards similar goals. The most obvious example is the Wikimedia Foundation, through its annual [Wiki Loves Monuments](https://www.wikilovesmonuments.org) photography competition. [Europeana](https://www.europeana.eu) also curates heritage digital assets, and many institutions maintain some form of library of content.
+There are already organisations working towards similar goals. The most obvious example is the Wikimedia Foundation, through its annual [Wiki Loves Monuments](https://www.wikilovesmonuments.org) photography competition. [Europeana](https://www.europeana.eu/en) also curates heritage digital assets, and many institutions maintain some form of library of content.
 
 I've also since discovered [ARGUS](https://www.argus-project.eu/), an academic project working in a similar space.
 
