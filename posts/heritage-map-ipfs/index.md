@@ -8,9 +8,7 @@ draft: true
 
 This is my first post on this blog, and I thought I'd start with a project I've been working on since November 2026: the [UK Heritage Map](https://heritage-map.theklonefactory.com).
 
-Initially, it was a fairly straightforward project: take Donatien Roche's Carto Monuments and apply the same idea to the UK.
-
-> TODO(Pierre): link Donatien Roche's Carto Monuments.
+Initially, it was a fairly straightforward project: take Donatien Roche's [Carto Monuments](https://carto-monuments.fr/) and apply the same idea to the UK.
 
 The next obvious step was to use the map as a way to organise my own photogrammetry scans.
 
@@ -24,13 +22,9 @@ The long-term goal is to build a **crowdsourced, continuously updated photograph
 
 Photographs should be archived, linked to their corresponding heritage sites, and freely available for anyone to retrieve and use.
 
-There are already organisations working towards similar goals. The most obvious example is the Wikimedia Foundation, through its annual [Wiki Loves Monuments](https://www.wikilovesmonuments.org) photography competition. European also curate heritage digital assets, and many institutions some form of library of content.
+There are already organisations working towards similar goals. The most obvious example is the Wikimedia Foundation, through its annual [Wiki Loves Monuments](https://www.wikilovesmonuments.org) photography competition. [Europeana](https://www.europeana.eu) also curates heritage digital assets, and many institutions maintain some form of library of content.
 
-> TODO(Pierre): the sentence above is broken. "European" → "Europeana"? And "many institutions [maintain/have] some form of library of content".
-
-I've also since discovered ARGUS, an academic project working in a similar space.
-
-> TODO(Pierre): link ARGUS.
+I've also since discovered [ARGUS](https://www.argus-project.eu/), an academic project working in a similar space.
 
 What I wanted to explore was something slightly different: **open governance**.
 
