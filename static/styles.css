@@ -49,11 +49,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.logo {
-  font-family: var(--mono); font-weight: 700; text-decoration: none; color: var(--fg);
-  letter-spacing: 0.04em; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 14px;
-}
+.header-inner { display: flex; align-items: center; justify-content: flex-end; height: 60px; }
 .nav { display: flex; gap: 24px; }
 .nav a { text-decoration: none; color: var(--fg-muted); font-size: 15px; }
 .nav a:hover { color: var(--fg); }

@@ -17,7 +17,7 @@ files are copied next to the generated page, so refer to them with relative path
 ---
 title: The title
 date: 2026-12-07
-summary: One or two sentences, used on the index, in the feed and as the meta description.
+summary: One or two sentences, used on the index and as the meta description.
 tags: free text
 draft: true
 ---

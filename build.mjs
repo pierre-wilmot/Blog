@@ -54,16 +54,13 @@ const page = ({ title, description, body, depth }) => {
 <meta property="og:description" content="${esc(description)}">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}styles.css">
-<link rel="alternate" type="application/rss+xml" title="${esc(SITE.title)}" href="${up}feed.xml">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a href="${up}" class="logo">PW</a>
     <nav class="nav">
       <a href="${up}">Writing</a>
       <a href="${esc(SITE.homepage)}">About</a>
-      <a href="${up}feed.xml">RSS</a>
     </nav>
   </div>
 </header>
@@ -123,21 +120,5 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page({
 ${list || '<li><p>Nothing published yet.</p></li>'}
 </ul>`
 }));
-
-const items = posts.filter(p => !p.draft).map(p => `<item>
-  <title>${esc(p.title)}</title>
-  <link>${SITE.url}/posts/${p.slug}/</link>
-  <guid>${SITE.url}/posts/${p.slug}/</guid>
-  <pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate>
-  <description>${esc(p.summary)}</description>
-</item>`).join('\n');
-fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0"><channel>
-<title>${esc(SITE.title)}</title>
-<link>${SITE.url}/</link>
-<description>${esc(SITE.description)}</description>
-${items}
-</channel></rss>
-`);
 
 console.log(`\n${posts.length} post(s) -> dist/`);
