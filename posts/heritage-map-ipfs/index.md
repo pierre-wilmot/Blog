@@ -8,6 +8,11 @@ draft: true
 
 This is my first post on this blog, and I thought I'd start with a project I've been working on since November 2026: the [UK Heritage Map](https://heritage-map.theklonefactory.com).
 
+<figure>
+<a href="https://heritage-map.theklonefactory.com/?view=55.8085,-3.4263,4.58"><img src="heritage-map.jpg" alt="Map of the UK covered in coloured dots, one per listed heritage site, about half a million in all" width="1600" height="1000"></a>
+<figcaption>Every listed site in the UK, coloured by kind. Heritage data © Historic England, HES, Cadw, DfC (OGL). Map © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</figcaption>
+</figure>
+
 Initially, it was a fairly straightforward project: take Donatien Roche's [Carto Monuments](https://carto-monuments.fr/) and apply the same idea to the UK.
 
 The next obvious step was to use the map as a way to organise my own photogrammetry scans.
