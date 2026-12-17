@@ -116,9 +116,9 @@ const list = posts.map(p => `<li>
 
 fs.writeFileSync(path.join(OUT, 'index.html'), page({
   title: SITE.title,
-  description: SITE.description.replace(/\s+/g, ' '),
+  description: SITE.description,
   depth: 0,
-  body: `<section class="intro"><h1>${esc(SITE.title)}</h1>${SITE.description.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}</section>
+  body: `<section class="intro"><h1>${esc(SITE.title)}</h1>${(SITE.intro || SITE.description).split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}</section>
 <ul class="post-list">
 ${list || '<li><p>Nothing published yet.</p></li>'}
 </ul>`
@@ -135,7 +135,7 @@ fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-
 <rss version="2.0"><channel>
 <title>${esc(SITE.title)}</title>
 <link>${SITE.url}/</link>
-<description>${esc(SITE.description.replace(/\s+/g, ' '))}</description>
+<description>${esc(SITE.description)}</description>
 ${items}
 </channel></rss>
 `);
