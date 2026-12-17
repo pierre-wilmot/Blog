@@ -1,67 +1,162 @@
 ---
-title: Why the Heritage Map stores its photos on IPFS
+title: Building a decentralised record of UK cultural heritage
 date: 2026-12-07
-summary: Storing and hosting 3D heritage data is one of the sector's biggest unsolved problems. My proposal: keep the source photos, and make storing them distributed, with IPFS for the files and git for the record.
+summary: The technology behind the UK Heritage Map, and where I'd like to take it: a crowdsourced, openly governed photographic record of UK heritage, stored on IPFS and tracked with git.
 tags: Heritage Map · IPFS · photogrammetry
 draft: true
 ---
 
-Inspired by Donatien Roche's heritage map of France, I built the same thing for the UK: the [Heritage Map](https://heritage-map.theklonefactory.com). It covers every listed site across the four nations, almost 500,000 of them, from Historic England, Historic Environment Scotland, Cadw and Northern Ireland's Department for Communities.
+This is my first post on this blog, and I thought I'd start with a project I've been working on since November 2026: the [UK Heritage Map](https://heritage-map.theklonefactory.com).
 
-I've also started adding my own 3D scans. It's a modest collection so far, about 40 sites, and I hope it grows.
+Initially, it was a fairly straightforward project: take Donatien Roche's Carto Monuments and apply the same idea to the UK.
 
-The map is the visible part. The bigger idea is a platform for **crowdsourced photogrammetry**: anyone can add photos of a heritage site, and together those photos build up its 3D record over time. This post is about the least glamorous part of that idea, and the one I think matters most: where the photos live.
+> TODO(Pierre): link Donatien Roche's Carto Monuments.
 
-> TODO(Pierre): link Donatien Roche's map (and check it covers France, as written here).
+The next obvious step was to use the map as a way to organise my own photogrammetry scans.
 
-## The problem: nobody wants to pay for storage
+I've been experimenting with photogrammetry since 2024, starting with a LEGO set in RealityCapture. Since then, I've made a habit of taking my camera everywhere, snapping a few angles of every interesting facade, monument or statue I come across.
 
-Thomas Flynn recently published the final report of H3DAR, a review of how 3D heritage data is archived. One of its findings is that storing and hosting 3D heritage data is one of the sector's biggest pain points: **69% of organisations have no budget for archival storage**, and most depend on a single commercial platform they don't control.
+The map itself attracted a fair bit of attention when I shared it on LinkedIn, but what I'd really like to talk about in this post is the technology behind it, and where I'd like to take it.
 
-> TODO(Pierre): put in the real link to the H3DAR report.
+## The idea: a continuously growing photographic record
 
-That second point worries me as much as the first. If your archive is one company's product, the archive lasts as long as the company's interest in that product. Platforms get sold, change their pricing, or shut down, and the files go with them.
+The long-term goal is to build a **crowdsourced, continuously updated photographic record of the UK's cultural heritage**.
 
-## The idea: make it distributed
+Photographs should be archived, linked to their corresponding heritage sites, and freely available for anyone to retrieve and use.
 
-The technology to fix this already exists. It mostly needs putting together.
+There are already organisations working towards similar goals. The most obvious example is the Wikimedia Foundation, through its annual [Wiki Loves Monuments](https://www.wikilovesmonuments.org) photography competition. European also curate heritage digital assets, and many institutions some form of library of content.
 
-### Storage: IPFS
+> TODO(Pierre): the sentence above is broken. "European" → "Europeana"? And "many institutions [maintain/have] some form of library of content".
 
-Think BitTorrent, or eMule for those who remember. [IPFS](https://ipfs.tech) stores files across many machines, and each file is addressed by a hash of its content (its CID), not by the server it sits on. Volunteers each host a subset of the files, and redundancy is built in: as long as one copy is pinned somewhere, the file can be fetched, and anyone fetching it can check that it's the right file from its CID alone.
+I've also since discovered ARGUS, an academic project working in a similar space.
 
-Volunteers contribute storage and bandwidth, nothing else. Computing only comes in when someone decides to build a model.
+> TODO(Pierre): link ARGUS.
 
-Organisations that care about digital heritage, such as the National Lottery Heritage Fund or Wikimedia UK, could contribute by funding commercial servers or by running their own hardware. That gives the sector real **data sovereignty**: the UK's heritage records stay in the hands of the institutions that care for them, not on a platform that can be sold.
+What I wanted to explore was something slightly different: **open governance**.
 
-### Organisation: git
+There are roughly half a million listed heritage sites in the UK alone. Documenting them, let alone keeping an evolving photographic record of each, is not something a small organisation can realistically achieve on its own.
 
-IPFS stores files, but it doesn't say which photo belongs to which site, who took it, or under what licence. For that I use git, which has the same philosophy: distributed and redundant.
+It requires crowdsourcing, and more importantly, it requires a system in which participation doesn't depend on a central organisation deciding who can contribute and what happens to the data.
 
-Each heritage site is a folder named after its official list entry number:
+My view is that cultural heritage belongs to everyone. It should be accessible to everyone, and documenting it should be a shared responsibility.
 
-```
-<list entry id>/
-  site.json            the site's identity
-  contributions/       one JSON file per photo: its IPFS CID and metadata
-```
+## The storage problem: why IPFS?
 
-Each contribution is one file and one commit: the photo's CID, who added it, when, and under what licence. Git provides the hash-linked history for free, concurrent contributions merge cleanly because they never touch the same file, and commits can be signed by their contributor. In the companion app I'm building, photos are signed on the phone with a key kept in the Android Keystore, so a contribution can be traced to the device that made it.
+Once you start thinking about this at scale, the storage problem becomes quite significant.
 
-Together, IPFS and git form the data layer. Anyone can clone the repository, get the full list of photos for any site, and process them however they like: pick a subset of contributors, build a mesh, a Gaussian splat, or anything else. No single host, no single point of failure.
+We're not talking about a one-off collection of scans. We're talking about an evolving archive, potentially containing millions of photographs, with new contributions arriving continuously.
 
-## Why the photos, not the models
+Hosting and serving all that data through a conventional centralised infrastructure creates two problems:
 
-The source photos are what matter most. Reconstruction tools improve every year, and keeping the originals means any site can be reprocessed as they get better. A 3D model is a snapshot of today's tools; the photos are the lasting record.
+1. Someone has to pay for it indefinitely.
+2. The entire archive becomes dependent on whoever operates that infrastructure.
 
-> TODO(Pierre): optional, a concrete example from your own scans of the same photos giving a much better result with newer tools.
+I didn't want this to turn into a permanent fundraising exercise, nor did I want the project to depend on a single organisation keeping its servers running.
 
-Models can be stored alongside the photos too, since IPFS takes any file. But the photos are what we must never lose.
+What I wanted was something closer to BitTorrent: a distributed network where participants can independently store and serve the same data.
 
-## Where it stands
+The technology I settled on is [IPFS](https://ipfs.tech).
 
-> TODO(Pierre): update this section to match reality when you publish. As of early November 2026: the live map is a read-only demo; the git + IPFS layout exists as a prototype; the reference server for the app implements signed contributions and pins photos to IPFS (Kubo); uploads from the public site are not open yet.
+IPFS is a content-addressed storage and distribution protocol. Rather than identifying a file by its location on a particular server, it identifies it by its content.
 
-I've started with listed buildings, but the same model could work for museum collections too.
+Each file gets a **Content Identifier (CID)**. Anyone can retrieve that file using its CID, provided a node on the network has a copy available.
 
-If you have photos of a listed building, or want to help host the data, [get in touch](https://heritage-map.theklonefactory.com). I'd love to hear your thoughts.
+Nodes can **pin** CIDs to indicate that they want to retain and serve particular content. Multiple nodes can independently pin the same data, providing redundancy without requiring a central storage provider.
+
+This gives us the underlying storage layer.
+
+Of course, IPFS doesn't guarantee that data will remain available forever. If every node stops pinning a particular file, it effectively disappears from the network. Building sufficient redundancy is therefore an important part of the project.
+
+## Keeping track of the data: Git
+
+Having a way to store and distribute photographs is only half the problem.
+
+We also need to know which photographs belong to which heritage sites, who contributed them, and how the associated metadata evolves over time.
+
+I wanted to avoid having a central curator responsible for maintaining this information.
+
+The solution I'm currently experimenting with is Git.
+
+The idea is simple: each heritage site gets its own repository, containing a manifest listing its associated photographs and metadata.
+
+Contributors can upload a photograph to IPFS, obtain its CID, and submit a pull request to add it to the site's manifest.
+
+Each contribution is signed using the contributor's cryptographic key. This allows us to verify who submitted an entry and whether it has subsequently been modified.
+
+In principle, this gives us a distributed, version-controlled record of contributions, without requiring the photographs themselves to live inside Git.
+
+There are still some unresolved questions here. Individual repositories need maintainers, and that reintroduces some of the centralisation I was hoping to avoid.
+
+I'm still working on this part of the architecture, and I'd particularly welcome suggestions from anyone with experience in distributed systems or open-source governance.
+
+## The governance problem
+
+Ultimately, I'd like to get closer to something like Bitcoin's approach to decentralisation.
+
+Not necessarily by introducing a blockchain, but by exploring how a system can operate without a central authority while remaining resilient to malicious actors.
+
+There are several interesting problems to solve:
+
+- **Verifying contributions.** How do we establish that a photograph actually belongs to the heritage site it is being submitted against? One possibility is geometric registration: comparing the photograph against existing imagery or 3D reconstructions of the site.
+- **Content moderation.** How do we prevent inappropriate or malicious content from entering the archive without relying on a central moderation team?
+- **Privacy.** How do we deal with photographs containing identifiable faces, private property or other sensitive information? This is particularly important because, once content has been distributed and replicated across IPFS, guaranteeing its removal becomes practically impossible.
+
+Automated checks could help with some of these problems, including image classification, face detection and geometric verification.
+
+None of these are completely solved, and I don't think they should be treated as trivial implementation details. They're fundamental to making a genuinely open system work.
+
+## A distributed data layer
+
+In its current state, the project uses IPFS for image storage and Git for metadata and version control.
+
+Together, they provide a data layer that is independent of any single storage provider or hosting platform.
+
+The data is released under the [Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/), making it available for anyone to retrieve, process and build upon.
+
+This is an important distinction: I don't want to build another website that happens to contain a collection of photographs. I want to build **infrastructure** that other people and projects can use independently.
+
+## Open data doesn't mean non-commercial
+
+One thing I'd like to make explicit is that I fully expect, and actively welcome, commercial products being built on top of this data.
+
+Creating a useful experience from raw photographs and 3D scans is hard work. Building polished viewers, educational applications, virtual tours, heritage research tools or commercial services requires time, expertise and investment.
+
+If we want those things to materialise, people need to be able to make money from them.
+
+My intention isn't to build a free alternative to every possible commercial product. It's to make the underlying data freely accessible, so that anyone can build something on top of it.
+
+The distinction is important: **the data layer is a shared resource, not the finished product.**
+
+I want to remove the barriers to accessing and using cultural heritage data, while leaving the door wide open for individuals, researchers, businesses and developers to create value from it.
+
+If someone builds a fantastic commercial application using these scans, that's a success for the project, not a contradiction of its principles.
+
+The more useful things people build on top of the archive, the more value the underlying data creates for everyone.
+
+## Making participation as easy as possible
+
+One idea I'm particularly keen on exploring is providing small, self-contained nodes to cultural institutions around the country.
+
+Imagine a Raspberry Pi, an SSD and a network connection. Plug it into the institution's router, and it automatically joins the network, pinning and serving a portion of the archive.
+
+The institution doesn't need to understand IPFS, manage servers or maintain any particular software. It simply contributes a small amount of storage and bandwidth.
+
+The hardware is relatively inexpensive, and the ongoing electricity costs should be modest.
+
+With enough independent nodes distributed across the country, we could build a network with meaningful redundancy, where the loss of any individual participant doesn't threaten the archive.
+
+It also creates an interesting opportunity for museums, local history societies, libraries and other cultural institutions to contribute directly to preserving the UK's heritage.
+
+## What's next?
+
+The map and the underlying data infrastructure are only the beginning.
+
+The next step is to start turning this growing collection of photographs into 3D reconstructions.
+
+That's where my background in computer vision and photogrammetry comes in, and it's something I'll cover in the next post.
+
+I'd also love to hear from anyone working on distributed systems, cultural heritage digitisation, or open-source governance. There are plenty of unsolved problems here, and I'm very interested in other people's ideas.
+
+You can explore the project here: **[UK Heritage Map](https://heritage-map.theklonefactory.com)**
+
+Stay tuned!
