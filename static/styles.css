@@ -66,6 +66,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .intro { padding: 56px 0 16px; }
 .intro h1 { font-size: 36px; line-height: 1.15; margin: 0 0 12px; }
 .intro p { color: var(--fg-muted); margin: 0; }
+.intro p + p { margin-top: 0.8em; }
 
 .post-list { list-style: none; padding: 0; margin: 24px 0; }
 .post-list li { padding: 24px 0; border-top: 1px solid var(--border); }
