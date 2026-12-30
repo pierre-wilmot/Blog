@@ -60,6 +60,7 @@ ${GTM}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
+<link rel="icon" href="${up}favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}styles.css">
 </head>
