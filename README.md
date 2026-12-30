@@ -17,8 +17,10 @@ files are copied next to the generated page, so refer to them with relative path
 ---
 title: The title
 date: 2026-12-07
-summary: One or two sentences, used on the index, in the feed and as the meta description.
+summary: One or two sentences, used on the index and as the meta description.
 tags: free text
+image: photo.jpg
+thumb: photo-square.jpg
 draft: true
 ---
 
@@ -27,6 +29,8 @@ Body in Markdown. Raw HTML is allowed.
 > TODO(Pierre): notes to self.
 ```
 
+- `image` (optional) is the preview shown when the post is shared. `thumb` (optional) is the square illustration on the
+  index; without it, `image` is cropped to a square.
 - `draft: true` posts only appear with `--drafts` (`npm run serve`), marked DRAFT.
 - `> TODO` lines are highlighted in drafts, and `npm run build` **fails** if a published post still has one.
 
@@ -63,5 +67,4 @@ npm run serve
 
 ## Before going live
 
-- Set `url` in `site.json` (still a placeholder; it's used in the RSS feed).
 - Create the GitHub repo, push `main` and the post branches, and set Settings > Pages > Source to "GitHub Actions".
