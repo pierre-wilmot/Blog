@@ -3,7 +3,7 @@
   "description": "Photogrammetry, computer vision and the odd adventure in the auction trade. Written up as I go.",
   "intro": "Writing things down forces me to make sure I understand them clearly enough to explain them to someone else. I used to write code to make sure I understood a system well enough to rebuild it myself. In this age of generative AI and agentic coding, I'm taking the same idea one level of abstraction higher: documenting my projects and experiments, so that their insights don't drown in the noise, and so that clarity is preserved when the sheer volume of output we can now produce makes it increasingly easy to lose track of what's going on.\n\nExpect to find stories about photogrammetry, computer vision, and the odd adventure in the auction trade.",
   "author": "Pierre Wilmot",
-  "url": "https://pierre-wilmot.github.io/Blog",
+  "url": "http://blog.pierre-wilmot.com",
   "homepage": "https://pierre-wilmot.com",
   "gtm": "GTM-5VZKZG3C"
 }
