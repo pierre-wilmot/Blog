@@ -1,11 +1,11 @@
 ---
 title: Building a decentralised record of UK cultural heritage
-date: 2026-12-07
+date: 2026-12-30
 summary: The technology behind the UK Heritage Map, and where I'd like to take it: a crowdsourced, openly governed photographic record of UK heritage, stored on IPFS and tracked with git.
 tags: Heritage Map · IPFS · photogrammetry
 image: heritage-map.jpg
 thumb: heritage-map-square.jpg
-draft: true
+draft: false
 ---
 
 This is my first post on this blog, and I thought I'd start with a project I've been working on since November 2026: the [UK Heritage Map](https://heritage-map.theklonefactory.com).
