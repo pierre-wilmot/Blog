@@ -3,14 +3,16 @@ title: Building a decentralised record of UK cultural heritage
 date: 2026-12-07
 summary: The technology behind the UK Heritage Map, and where I'd like to take it: a crowdsourced, openly governed photographic record of UK heritage, stored on IPFS and tracked with git.
 tags: Heritage Map · IPFS · photogrammetry
+image: heritage-map.jpg
+thumb: heritage-map-square.jpg
 draft: true
 ---
 
 This is my first post on this blog, and I thought I'd start with a project I've been working on since November 2026: the [UK Heritage Map](https://heritage-map.theklonefactory.com).
 
 <figure>
-<a href="https://heritage-map.theklonefactory.com/?view=55.8085,-3.4263,4.58"><img src="heritage-map.jpg" alt="Map of the UK covered in coloured dots, one per listed heritage site, about half a million in all" width="1600" height="1000"></a>
-<figcaption>Every listed site in the UK, coloured by kind. Heritage data © Historic England, HES, Cadw, DfC (OGL). Map © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</figcaption>
+<video src="heritage-map.mp4" poster="heritage-map-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="The map zooms from the whole UK to Leigh Library in Leigh-on-Sea, then a 3D point cloud of the building turns to match one of the photographs it was made from"></video>
+<figcaption>From half a million listed sites to one of them: Leigh Library, its point cloud, and one of the photos it was built from. Heritage data © Historic England, HES, Cadw, DfC (OGL). Map © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</figcaption>
 </figure>
 
 Initially, it was a fairly straightforward project: take Donatien Roche's [Carto Monuments](https://carto-monuments.fr/) and apply the same idea to the UK.
@@ -83,6 +85,10 @@ Contributors can upload a photograph to IPFS, obtain its CID, and submit a pull 
 Each contribution is signed using the contributor's cryptographic key. This allows us to verify who submitted an entry and whether it has subsequently been modified.
 
 In principle, this gives us a distributed, version-controlled record of contributions, without requiring the photographs themselves to live inside Git.
+
+The index tying these repositories together is [HeritageRepos](https://github.com/pierre-wilmot/HeritageRepos): a single file mapping each listed site to its Git repository. It's modest for now, with just two entries, [the Crow Stone](https://github.com/pierre-wilmot/TheCrowstone) and the [tomb of Mary Ellis](https://github.com/pierre-wilmot/MaryEllisTomb), both maintained by me.
+
+I'd love your help changing that. Start a repository for a site near you and open a pull request to add it to the index, or contribute photographs to an existing one. You can also fork the index itself and maintain your own: the more independent copies and maintainers there are, the closer this gets to being properly distributed.
 
 There are still some unresolved questions here. Individual repositories need maintainers, and that reintroduces some of the centralisation I was hoping to avoid.
 
