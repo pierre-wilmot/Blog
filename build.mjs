@@ -49,7 +49,7 @@ const GTM = SITE.gtm && !DRAFTS ? `<script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=${esc(SITE.gtm)}"></script>
 ` : '';
 
-const page = ({ title, description, body, depth }) => {
+const page = ({ title, description, body, depth, url, image }) => {
   const up = depth ? '../'.repeat(depth) : './';
   return `<!doctype html>
 <html lang="en">
@@ -60,7 +60,11 @@ ${GTM}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<link rel="icon" href="${up}favicon.png" type="image/png" sizes="96x96">
+<meta property="og:type" content="${image ? 'article' : 'website'}">
+<meta property="og:url" content="${esc(url)}">
+${image ? `<meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary_large_image">
+` : ''}<link rel="icon" href="${up}favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}styles.css">
 </head>
@@ -104,6 +108,8 @@ for (const p of posts) {
     title: `${p.title} · ${SITE.title}`,
     description: p.summary,
     depth: 2,
+    url: `${SITE.url}/posts/${p.slug}/`,
+    image: p.image && `${SITE.url}/posts/${p.slug}/${p.image}`,
     body: `<article class="post">
 ${banner}
 <h1>${esc(p.title)}</h1>
@@ -114,16 +120,29 @@ ${html}
   console.log(`${p.draft ? 'draft' : 'post '}  ${p.slug}${todos ? `  (${todos} TODO)` : ''}`);
 }
 
+// Square illustrations alternate right, left, right... counting only the posts that have one.
+let thumbs = 0;
+const thumb = p => {
+  const src = p.thumb || p.image;
+  if (!src) return '';
+  const side = thumbs++ % 2 ? 'left' : 'right';
+  return `<a href="posts/${p.slug}/" class="thumb ${side}" tabindex="-1" aria-hidden="true"><img src="posts/${p.slug}/${esc(src)}" alt="" width="160" height="160" loading="lazy"></a>
+  `;
+};
+
 const list = posts.map(p => `<li>
+  ${thumb(p)}<div class="post-summary">
   <a href="posts/${p.slug}/"><h2>${esc(p.title)}</h2></a>
   <p class="post-meta"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.draft ? ' · <span class="draft-tag">draft</span>' : ''}</p>
   <p>${esc(p.summary)}</p>
+  </div>
 </li>`).join('\n');
 
 fs.writeFileSync(path.join(OUT, 'index.html'), page({
   title: SITE.title,
   description: SITE.description,
   depth: 0,
+  url: `${SITE.url}/`,
   body: `<section class="intro"><h1>${esc(SITE.title)}</h1>${(SITE.intro || SITE.description).split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('')}</section>
 <ul class="post-list">
 ${list || '<li><p>Nothing published yet.</p></li>'}
