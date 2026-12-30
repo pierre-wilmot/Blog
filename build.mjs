@@ -41,6 +41,14 @@ function render(post) {
   return { html, todos };
 }
 
+// Google Tag Manager, set by "gtm" in site.json. Left out of draft builds so previews aren't counted.
+const GTM = SITE.gtm && !DRAFTS ? `<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${esc(SITE.gtm)}"></script>
+` : '';
+
 const page = ({ title, description, body, depth }) => {
   const up = depth ? '../'.repeat(depth) : './';
   return `<!doctype html>
@@ -48,7 +56,7 @@ const page = ({ title, description, body, depth }) => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
+${GTM}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
